@@ -12,8 +12,10 @@ addEventListener('keydown',e=>{
     if(P.item>0 && (toBoard>95||toBoard<-14) && !keys.space) eatChili();
     else keys.space=true;
   }
-  if(k==='1')eatChili();
-  if(k==='2')bankChili();
+  if(S.mode==='grid'&&(k==='1'||k==='2'))chooseTyre(Number(k)-1); // refit before lights out
+  else if(k==='1')eatChili();
+  else if(k==='2')bankChili();
+  if(k==='t'&&S.mode==='grid')chooseTyre(1-(S.player.tyre||0));
   if(k==='r'){setupScene(SCENE==='play'?'play':SCENE); if(SCENE==='play')resetRace();}
   if(k==='enter'&&S.mode==='finished')resetRace();
 });

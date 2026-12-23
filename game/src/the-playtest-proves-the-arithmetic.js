@@ -2,7 +2,13 @@
 if(params.get('test')==='1'){
   const errs=[];
   try{
-    if(RACES!==768)errs.push('races '+RACES);
+    if(RACES!==1536)errs.push('races '+RACES);
+    if(TYRE_COMPOUNDS.length!==2||TYRE_COMPOUNDS[0].name!=='SOFT HEAT'||
+       TYRE_COMPOUNDS[1].name!=='HARD SMOKE'||TYRE_COMPOUNDS[0].grip!==6||
+       TYRE_COMPOUNDS[1].grip!==-2)errs.push('tyre compounds');
+    chooseTyre(1); if(S.player.tyre!==1)errs.push('tyre state');
+    chooseTyre(0); if(S.player.tyre!==0)errs.push('tyre state back');
+    if(BRAKE_DECISIONS.map(d=>d.harvest).join(',')!=='66,24,0')errs.push('decision harvests');
     if(CORNERS.length!==96)errs.push('corners '+CORNERS.length);
     if(MEDALS.length!==48)errs.push('medals '+MEDALS.length);
     if(33*2!==66||12*2!==24||125+66!==191)errs.push('arithmetic');

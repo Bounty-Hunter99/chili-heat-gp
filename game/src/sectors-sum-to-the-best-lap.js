@@ -12,5 +12,6 @@ const TIRE_TELEMETRY = [                          // paddock, hot tires fitted
   {pos:'RL', bar:'1.38', temp:90}, {pos:'RR', bar:'1.40', temp:91}];
 const BRAKE_BIAS = 58;                            // 58/42 front/rear
 const FOOTER = TRACKS.length+' TRACKS x '+WAYS.length+' WAYS x '+WEATHERS.length+' WEATHERS x '+
-  KART_TYPES.length+' KARTS = '+RACES+' RACES · '+CORNERS.length+' NAMED CORNERS · '+MEDALS.length+' MEDALS';
+  KART_TYPES.length+' KARTS x '+TYRE_COMPOUNDS.length+' TYRES = '+RACES+' RACES · '+
+  CORNERS.length+' NAMED CORNERS · '+MEDALS.length+' MEDALS';
 

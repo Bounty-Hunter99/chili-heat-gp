@@ -24,6 +24,27 @@ function drawPodiumHalf(){
     ctx.save();ctx.translate(cx,cy);ctx.rotate(i*0.7);
     ctx.fillStyle=bunt[i%6];ctx.fillRect(-5,-2.5,10,5);ctx.restore();}
   ctx.restore();
+  // v18 stadium: arch + floodlights + crowd tiers behind the steps
+  ctx.strokeStyle='#fff6d6';ctx.lineWidth=10;ctx.lineCap='round';
+  ctx.beginPath();ctx.moveTo(36,470);ctx.quadraticCurveTo(320,60,604,470);ctx.stroke();
+  ctx.strokeStyle='#e8321e';ctx.lineWidth=4;
+  ctx.beginPath();ctx.moveTo(36,470);ctx.quadraticCurveTo(320,60,604,470);ctx.stroke();
+  for(const fx of [58,582]){
+    ctx.strokeStyle='#2b1d12';ctx.lineWidth=7;
+    ctx.beginPath();ctx.moveTo(fx,470);ctx.lineTo(fx,210);ctx.stroke();
+    rr(fx-34,168,68,30,7);ctx.fillStyle='#14171b';ctx.fill();
+    ctx.strokeStyle='#ffd23f';ctx.lineWidth=3;ctx.stroke();
+    for(let i=0;i<3;i++)ell(fx-19+i*19,183,8,8,'#fff3b0','#e8b921',2);
+    poly([[fx-30,198],[fx+30,198],[fx+(fx<320?210:-210),520],[fx+(fx<320?-40:40),520]],
+      'rgba(255,243,176,.12)');
+  }
+  for(let tier=0;tier<3;tier++){
+    const ty=452+tier*34;
+    ctx.fillStyle='rgba(23,48,31,'+(0.35+tier*0.18)+')';ctx.fillRect(0,ty,640,30);
+    for(let i=0;i<24;i++){const cx=16+i*27+((tier*13)%9);
+      ell(cx,ty+13,7,8,['#e8321e','#ffd23f','#3ec6e0','#7b3fa0','#58b531','#ff7a1a'][(i+tier*3)%6]);
+      ell(cx,ty+4,4.5,4.5,'#f2c79b');}
+  }
   rr(150,58,340,54,27);ctx.fillStyle='#17301f';ctx.fill();
   ctx.strokeStyle='#ffd23f';ctx.lineWidth=4;ctx.stroke();
   txt('★ PODIUM ★',320,96,34,'#ffd23f','center',900);

@@ -4,7 +4,7 @@ function setupScene(name){
   if(name==='cover'){
     S.mode='race'; S.t=1.37;
     Object.assign(S.player,{dist:2*LAP_LEN+2760,x:0.10,speed:125,lap:3,earlyM:33,harvest:66,item:1});
-    setRivals([['PIP',1,9.5,-0.54,false,true],['SOL',2,27,0.10],['MAIZ',2,-4,-0.8],
+    setRivals([['PIP',1,18,-0.64,false,true],['SOL',2,36,0.22],['MAIZ',2,-4,-0.8],
       ['LIMA',3,-9,0.7],['ZANA',4,-15,-0.3],['CEBO',5,-21,0.4],['TOMA',6,-28,-0.6],
       ['AJO',7,-35,0.2],['ROJA',0,-43,-0.4],['VERDE',3,-52,0.6],['LUNA',5,-62,-0.2]]);
   }else if(name==='grid'){

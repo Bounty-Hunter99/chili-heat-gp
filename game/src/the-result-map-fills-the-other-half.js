@@ -15,20 +15,20 @@ function drawResultMap(){
   ctx.restore();
   ctx.fillStyle='#17301f';ctx.fillRect(X-3,0,6,HUD_Y);
   ctx.strokeStyle='rgba(140,100,50,.45)';ctx.lineWidth=3;ctx.strokeRect(X+12,12,W-X-24,HUD_Y-24);
-  txt('RESULT MAP',X+28,52,34,'#5a3a14','left',900);
-  txt('EMBER ROW · LAP 3/3',X+28,76,15,'#a31a0d','left',900);
+  txt('RESULT MAP',X+28,120,30,'#5a3a14','left',900);
+  txt('EMBER ROW \u00b7 LAP 3/3',X+28,140,14,'#a31a0d','left',900);
   // circuit loop, top of the right half
   const loopPath=()=>{ctx.beginPath();
-    ctx.moveTo(X+150,286);
-    ctx.bezierCurveTo(X+80,200,X+120,104,X+250,88);
-    ctx.bezierCurveTo(X+380,72,X+540,96,X+552,176);
-    ctx.bezierCurveTo(X+562,250,X+430,306,X+310,304);
-    ctx.bezierCurveTo(X+232,304,X+182,318,X+150,286);ctx.closePath();};
+    ctx.moveTo(X+150,292);
+    ctx.bezierCurveTo(X+80,224,X+120,146,X+250,134);
+    ctx.bezierCurveTo(X+380,122,X+540,140,X+552,202);
+    ctx.bezierCurveTo(X+562,262,X+430,306,X+310,304);
+    ctx.bezierCurveTo(X+232,304,X+182,316,X+150,292);ctx.closePath();};
   loopPath();ctx.strokeStyle='#5a3a14';ctx.lineWidth=28;ctx.lineJoin='round';ctx.stroke();
   loopPath();ctx.strokeStyle='#fff6d6';ctx.lineWidth=19;ctx.stroke();
   loopPath();ctx.strokeStyle='#a31a0d';ctx.lineWidth=4;ctx.setLineDash([13,10]);ctx.stroke();ctx.setLineDash([]);
-  const pins=[[X+250,88,'T1',''],[X+462,92,'T4','33 M → +66'],[X+552,196,'T6',''],
-              [X+360,304,'T8',''],[X+112,196,'T3','PIP 12 M → +24']];
+  const pins=[[X+250,134,'T1',''],[X+462,138,'T4','33 M \u2192 +66'],[X+552,214,'T6',''],
+              [X+360,304,'T8',''],[X+112,218,'T3','PIP 12 M \u2192 +24']];
   for(const [px,py,pl,sub] of pins){
     ell(px,py,17,17,'#ffd23f','#5a3a14',4);
     txt(pl,px,py+6,15,'#5a3a14','center',900);
@@ -49,6 +49,28 @@ function drawResultMap(){
   txt('N',X+592,252,16,'#5a3a14','center',900);
   rr(X+196,318,196,28,8);ctx.fillStyle='#17301f';ctx.fill();
   txt('SPEED TRAP 191 KM/H',X+294,338,15,'#ffd23f','center',900);
+  // v18 photo-finish replay strip: EMBER crosses first, PIP +0.10, MAIZ +0.20
+  rr(X+16,12,608,72,12);ctx.fillStyle='#17301f';ctx.fill();
+  ctx.strokeStyle='#ffd23f';ctx.lineWidth=3.5;ctx.stroke();
+  txt('PHOTO FINISH REPLAY',X+32,38,15,'#ffd23f','left',900);
+  txt('191 KM/H AT THE LINE',X+32,60,12,'#fff6d6','left',900);
+  // finish gantry + checker line in the strip
+  for(let i=0;i<2;i++)for(let j=0;j<6;j++){
+    ctx.fillStyle=(i+j)%2?'#fff6d6':'#14171b';ctx.fillRect(X+448+i*10,18+j*10,10,10);}
+  
+  kart(X+500,80,66,0,{t:S.t,phase:0,name:'EMBER',plate:'7',boost:true});
+  kart(X+404,80,60,1,{t:S.t,phase:1.3,name:'PIP',plate:'2'});
+  kart(X+322,80,54,2,{t:S.t,phase:2.2,name:'MAIZ',plate:'3'});
+  txt('PIP +0.10',X+404,26,12,'#cbb8e6','center',900);
+  txt('MAIZ +0.20',X+322,26,12,'#ffd95e','center',900);
+  // harvest-by-lap graph, bars = +42 / +54 / +66 (sum +162, locked below)
+  txt('HARVEST/LAP',X+578,26,11,'#ffd23f','center',900);
+  HARVEST_LAPS.forEach((hv,i)=>{
+    const bx=X+540+i*26, bh=hv*0.58;
+    rr(bx,76-bh,20,bh,3);ctx.fillStyle=['#ff8a1e','#e86a4a','#e8321e'][i];ctx.fill();
+    ctx.strokeStyle='#fff6d6';ctx.lineWidth=1.5;ctx.stroke();
+    txt('+'+hv,bx+10,72,10,'#fff6d6','center',900);
+  });
   // standings panel, bottom of the right half — aligned columns, tidy rows
   const x=X+24,y=344,w=592,h=244;
   rr(x,y,w,h,14);ctx.fillStyle='rgba(255,246,214,.97)';ctx.fill();

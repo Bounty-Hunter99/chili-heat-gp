@@ -13,7 +13,7 @@ function drawItem(){
   poly([[484,288],[516,288],[500,316]],'rgba(255,246,214,.96)');
   chili(472,252,0.58,0.45);
   txt('+66',510,264,30,'#a31a0d','left');
-  titleBlock('YOU HOLD A +66 CHILI · EAT IT OR BANK IT?'); trackMap();
+  topStrip('YOU HOLD A +66 CHILI · EAT IT OR BANK IT?','LAP 2/3');
   bottomHUD({pos:'4TH',posW:104,posSub:'/12',lap:'LAP 2/3',lapSub:'ITEM IN HAND',
     leftFoot:'PIP IS 0.1 S AHEAD',
     decision:true,

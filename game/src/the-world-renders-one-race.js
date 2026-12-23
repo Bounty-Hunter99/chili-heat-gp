@@ -52,8 +52,5 @@ function renderWorld(o){
       braking:o.heroBraking!==undefined?o.heroBraking:S.player.braking});
   }
   if(o.speedLines) speedLines(t,o.speedLines);
-  // foreground chili plants fill the corners
-  chiliPlant(-86,HUD_Y+16,0.74,false,t);
-  chiliPlant(1366,HUD_Y+16,0.74,true,t+2);
   if(o.confetti) confettiDraw(t);
 }

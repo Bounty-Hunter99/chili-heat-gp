@@ -33,8 +33,8 @@ function resultBottom(){
   txt('PRESS ENTER · 48 MEDALS TO CHASE',1105,HUD_Y+75,14,'#ffd23f','center',900);
   // ticker footer, podium order + multiplication, replaces the generic footer here
   ctx.fillStyle='#a31a0d';ctx.fillRect(0,FOOT_Y,W,H-FOOT_Y);
-  txt('PODIUM 1 EMBER · 2 PIP +0.10 · 3 MAIZ +0.20   —   12 TRACKS x 2 WAYS x 4 WEATHERS x 8 KARTS = 768 RACES',
-      W/2,FOOT_Y+22,fitSize('PODIUM 1 EMBER · 2 PIP +0.10 · 3 MAIZ +0.20   —   12 TRACKS x 2 WAYS x 4 WEATHERS x 8 KARTS = 768 RACES',1240,17,800),
+  const tick='PODIUM 1 EMBER · 2 PIP +0.10 · 3 MAIZ +0.20   —   '+FOOTER.split(' · ')[0];
+  txt(tick,W/2,FOOT_Y+22,fitSize(tick,1240,17,800),
       '#fff6d6','center',800);
 }
 

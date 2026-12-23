@@ -32,12 +32,13 @@ function step(dt){
   }
   if(P.boostT>0)P.boostT-=dt; else P.boost=0;
   P.offroad=Math.abs(P.x)>1.15;
-  const cruise=(P.offroad?88:152)+(P.boostT>0?P.boost:0);
+  const tyre=TYRE_COMPOUNDS[P.tyre||0];
+  const cruise=(P.offroad?88:152)+tyre.grip+(P.boostT>0?P.boost:0);
   if(keys.up||(!keys.down&&!keys.space)) P.speed+=(cruise-P.speed)*Math.min(1,dt*0.8);
   if(braking) P.speed=Math.max(0,P.speed-105*dt);
   if(P.speed>cruise+4) P.speed-=(P.speed-cruise)*dt*0.8;
   const steer=(keys.left?-1:0)+(keys.right?1:0);
-  P.x+=steer*dt*1.55*(0.4+P.speed/160);
+  P.x+=steer*dt*1.55*(0.4+P.speed/160)*(1+tyre.grip/100);
   P.x-=curveAt(lapPos)*dt*(P.speed/150)*0.4;
   P.x=Math.max(-1.35,Math.min(1.35,P.x));
   P.dist+=P.speed/3.6*dt;

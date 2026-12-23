@@ -14,7 +14,7 @@ function drawPlay(){
       {kind:'stack',dz:Math.max(10,CORNER_Z[ci]+70-lapPos),lane:0.72,
        s:0.9,label:'+'+(P.harvest||66),sub:'KM/H HARVEST'}
     ]});
-  titleBlock(); trackMap();
+  topStrip(null,'LAP '+Math.min(LAPS,S.player.lap)+'/3');
   const g=gaps(), pos=playerPos();
   const toGo=Math.max(0,(LAPS*LAP_LEN-P.dist)/1000).toFixed(1);
   bottomHUD({pos:ORD[pos],posW:pos<10?104:118,posSub:'/12',
