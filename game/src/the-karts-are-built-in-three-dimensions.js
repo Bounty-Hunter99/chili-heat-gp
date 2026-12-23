@@ -198,7 +198,7 @@ function kart3D(origin,yaw,name,opt={}){
     tube3(o,yaw,[-0.3,0.88,0.38],[0.3,0.88,0.38],0.045,'#23282e'); // steering bar
     sphere3(o,yaw,[0,1.36,-0.3],0.26,type.helm,1.05,14);
     box3(o,yaw,0,1.44,-0.02,0.44,0.16,0.2,'#17301f');       // visor
-    box3(o,yaw,0,1.63,-0.32,0.12,0.08,0.44,body);             // helmet stripe
+    box3(o,yaw,0,1.60,-0.32,0.13,0.05,0.4,body);              // helmet stripe, flush
     box3(o,yaw,0,1.34,-0.58,0.34,0.14,0.08,'#23282e');      // rear helmet vent
     sphere3(o,yaw,[-0.16,1.58,-0.5],0.07,'#fff6d6',1,7);    // helmet shine
   }
@@ -275,18 +275,22 @@ function track3D(bend=0){
     // centre dashes, 2 m on / 2 m off
     if(z>2&&Math.abs(Math.floor(z/2))%2===0)
       face([[a-0.09,0.04,z+0.15],[a+0.09,0.04,z+0.15],[b+0.09,0.04,z+0.85],[b-0.09,0.04,z+0.85]],'#e8e2d2');
+    if(z>0&&Math.abs(Math.floor(z/2))%2===0) for(const lx of [-2.15,2.15])
+      face([[a+lx-0.07,0.04,z+0.2],[a+lx+0.07,0.04,z+0.2],[b+lx+0.07,0.04,z+0.8],[b+lx-0.07,0.04,z+0.8]],'rgba(232,226,210,.75)');
+    if(z%9===4) face([[a-3.4,0.032,z],[a-1.2,0.032,z+0.4],[b-1.4,0.032,z+1.6],[b-3.2,0.032,z+1.2]],'#313943',0.55);
+    if(z%11===7) face([[a+1.4,0.032,z],[a+3.5,0.032,z+0.3],[b+3.3,0.032,z+1.5],[b+1.6,0.032,z+1.1]],'#454f5a',0.5);
     // rubbered racing line, translucent so asphalt texture shows through
     const rl=Math.sin(z*0.14)*1.5;
     face([[a+rl-0.5,0.033,z],[a+rl+0.5,0.033,z],[b+rl+0.5,0.033,z+1],[b+rl-0.5,0.033,z+1]],'#232a32',0.32);
   }
   // sponsor boards + fence posts along both shoulders
   for(let i=0;i<8;i++){
-    const z=14+i*8, a=cx(z);
+    const z=24+i*8, a=cx(z);
     for(const side of [-1,1]){
       const bx=a+side*7.4, col=['#e8321e','#17301f','#ffd23f','#3ec6e0'][(i+(side>0?2:0))%4];
       box3([bx,0,z],side*0.18,0,0.62,0,2.7,0.9,0.16,col);
       box3([bx,0,z],side*0.18,0,1.12,0,2.8,0.12,0.2,'#fff6d6');
-      if(z<32) LABELS.push({pos:[bx,0.65,z-0.14],text:i%2?'HEAT +66':'CHILI GP',size:0.44,
+      if(z<40) LABELS.push({pos:[bx,0.65,z-0.14],text:i%2?'HEAT +66':'CHILI GP',size:0.44,
         color:col==='#ffd23f'?'#17301f':'#fff6d6',outline:'rgba(0,0,0,.25)'});
     }
   }
@@ -341,14 +345,28 @@ function sign3D(x,z,big,small,bg='#ffd23f',ink='#17301f'){
   if(small) LABELS.push({pos:[x,2.62,z-0.12],text:small,size:0.25,color:ink,outline:'rgba(255,246,214,.0)'});
 }
 function heatRibbon(from,to,t){
-  for(let i=0;i<=22;i++){
-    const k=i/22, x=from[0]+(to[0]-from[0])*k+Math.sin(k*9+t*6)*0.16*(1-k);
-    const y=0.3+Math.sin(k*Math.PI)*0.55, z=from[2]+(to[2]-from[2])*k;
-    sphere3([x,y,z],0,[0,0,0],0.07+0.07*Math.sin(k*Math.PI),i%2?'#ff8a1e':'#ffd23f',1,8);
-    sphere3([x,y+0.05,z],0,[0,0,0],0.06+0.06*Math.sin(k*Math.PI),'#fff3b0',1,7);
+  // v30: verb as a thick particle stream (WAKEHARBOR class), not a thin line.
+  // Two braided streams of glowing heat motes run from EMBER's tyres to the
+  // +66 gate, growing toward the exit so the harvest reads at thumbnail size.
+  let prev=null;
+  for(let i=0;i<=26;i++){
+    const k=i/26, x=from[0]+(to[0]-from[0])*k+Math.sin(k*9+t*6)*0.2*(1-k);
+    const y=0.35+Math.sin(k*Math.PI)*0.7, z=from[2]+(to[2]-from[2])*k;
+    if(prev) tube3([0,0,0],0,prev,[x,y,z],0.09+0.06*Math.sin(k*Math.PI),'#ff8a1e',7);
+    prev=[x,y,z];
+    for(const off of [-0.34,0.34]){
+      const px2=x+off*(1-k*0.55), py=y+Math.sin(k*14+t*8+off*9)*0.14;
+      sphere3([px2,py,z],0,[0,0,0],0.055+0.075*k,['#ffd23f','#ff8a1e','#e8321e'][i%3],1,7);
+    }
+    if(i%3===0) sphere3([x,y+0.22,z],0,[0,0,0],0.04+0.05*k,'#fff3b0',1,6);
   }
 }
 function harvestGate(x,z){
+  for(let i=0;i<14;i++){
+    const a0=Math.PI*i/14,a1=Math.PI*(i+1)/14;
+    tube3([x,0,z],0,[Math.cos(a0)*4.6,Math.sin(a0)*3.6,0],[Math.cos(a1)*4.6,Math.sin(a1)*3.6,0],0.09,'#35751c',6);
+    if(i%2===0) sphere3([x+Math.cos(a0)*4.6,Math.sin(a0)*3.6+0.28,z],0,[0,0,0],0.3,'#58b531',0.55,7);
+  }
   for(let i=0;i<=14;i++){
     const a=Math.PI*i/14;
     sphere3([x+Math.cos(a)*4.6,Math.sin(a)*3.6,z],0,[0,0,0],0.21,i%2?'#e8321e':'#ff6b4a',1.35,8);
@@ -359,24 +377,44 @@ function harvestGate(x,z){
 
 /* ---------- scenes: v20 composition, 3D render ---------- */
 function drawCover(){
-  sky3D(false);
-  setCam({x:0.3,y:2.7,z:-8.2,pitch:0.14,f:900,cy:330});
-  const cx=track3D(-0.55);
-  harvestGate(cx(17),17);
-  sign3D(cx(18)-6.9,18,'+66','KM/H HARVEST');
-  sign3D(-6.6,7,'33 M','BRAKED HERE');
-  kart3D([cx(7.5)-1.8,0,7.5],0.1,'PIP',{bob:Math.sin(S.t*9)*0.02});
-  kart3D([cx(10)+1.9,0,10],-0.06,'SOL',{bob:Math.cos(S.t*8)*0.02});
-  kart3D([0,0,0],0.05,'EMBER',{});
-  // skid marks + brake smoke: the cost of braking 33 m early, visible
-  for(const sx of [-0.72,0.72])
-    face([[sx-0.17,0.045,-7],[sx+0.17,0.045,-7],[sx+0.17,0.045,-0.7],[sx-0.17,0.045,-0.7]],'#14171b',0.75);
+  // v30 recompose after round 3 #874 win 52,8473%: v28 cover was a straight
+  // road, centred boxy hero, noon flat green, verb invisible. Now: dusk,
+  // diagonal bend, hero drifting 3/4 offset left, particle heat stream to
+  // the gate, standings locked to the bottom gaps (PIP -0.1, MAIZ +0.2).
+  sky3D(true);
+  setCam({x:-2.4,y:2.9,z:-8.6,yaw:0.20,pitch:0.15,f:920,cy:332});
+  const cx=track3D(-1.9);
+  harvestGate(cx(18),18);
+  sign3D(cx(22)-6.4,22,'+66','KM/H HARVEST');
+  sign3D(-7.4,6,'33 M','BRAKED HERE');
+  sign3D(cx(13)+7.0,13,'12 M','PIP BRAKED','#7b3fa0','#fff6d6');
+  // grandstand + crowd foreground right, depth the noon cover lacked
+  box3([12.5,0,16],-0.25,0,1.7,0,10,3.4,4,'#17301f');
+  box3([12.5,0,16],-0.25,0,3.8,0,11,0.5,5,'#7d1408');
+  for(let r=0;r<3;r++)for(let i=0;i<16;i++)
+    sphere3([8.6+i*0.52,1.2+r*0.85,13.9],0,[0,0,0],0.18,['#ffd23f','#fff6d6','#ff8a5c','#7dd3fc'][(i+r*2)%4],1,6);
+  kart3D([cx(8.5)+0.7,0,8.5],0.16,'PIP',{bob:Math.sin(S.t*9)*0.02});
+  kart3D([cx(12)-2.2,0,12],0.02,'SOL',{bob:Math.cos(S.t*8)*0.02});
+  kart3D([-1.55,0,0],0.62,'EMBER',{});
+  // skid marks curving with the drift + brake smoke: cost visible
+  for(const sx of [-1.85,-0.45])
+    face([[sx-0.16,0.045,-7],[sx+0.16,0.045,-7],[sx+0.55,0.045,-0.6],[sx+0.23,0.045,-0.6]],'#14171b',0.75);
   // glowing chili item waiting at the exit
-  sphere3([cx(11)+3.3,1.2,11],0,[0,0,0],0.46,'#e8321e',1.5,10);
-  cone3([cx(11)+3.3,0,11],0,[0,1.62,0],0.32,0.55,'#35751c',7);
-  heatRibbon([0,0.4,-1.6],[cx(17),0.4,16.4],S.t);
+  sphere3([cx(12)+3.4,1.2,12],0,[0,0,0],0.46,'#e8321e',1.5,10);
+  cone3([cx(12)+3.4,0,12],0,[0,1.62,0],0.32,0.55,'#35751c',7);
+  heatRibbon([-0.5,0.35,2.0],[cx(18),0.45,17.4],S.t);
   render3D();
-  for(const [sx,sy2,sr] of [[512,548,34],[548,562,44],[728,548,34],[692,562,44],[620,574,52]])
+  // standings, right edge, gaps lock to bottom HUD
+  rr(1024,64,240,118,12); ctx.fillStyle='rgba(23,48,31,.92)'; ctx.fill();
+  ctx.strokeStyle='#ffd23f'; ctx.lineWidth=3; ctx.stroke();
+  txt('STANDINGS · LAP 3/3',1144,88,15,'#ffd23f','center',900);
+  [['P1  PIP','-0.10','#b388ff'],['P2  SOL','-0.05','#7dd3fc'],
+   ['P3  YOU · EMBER','0.00','#ff8a5c'],['P4  MAIZ','+0.20','#ffd23f']]
+   .forEach((row,i)=>{
+     txt(row[0],1038,114+i*20,15,row[2],'left',900);
+     txt(row[1],1250,114+i*20,15,'#fff6d6','right',900);
+   });
+  for(const [sx,sy2,sr] of [[420,552,34],[462,566,44],[650,540,30],[612,556,40]])
     ell(sx,sy2,sr,sr*0.42,'rgba(226,235,240,.42)');
   ctx.strokeStyle='rgba(255,246,214,.5)';ctx.lineCap='round';
   for(const [lx,ly,len] of [[210,470,120],[150,520,150],[1070,470,120],[1130,520,150],[300,420,80],[980,420,80]]){
@@ -393,7 +431,7 @@ function drawCover(){
 }
 function drawGrid(){
   sky3D(true);
-  setCam({x:0,y:3.6,z:-11.5,pitch:0.17,f:840,cy:326});
+  setCam({x:-1.6,y:3.6,z:-11.5,yaw:0.10,pitch:0.17,f:840,cy:326});
   track3D(0.12);
   // grandstands with crowd
   for(const side of [-1,1]){
@@ -425,7 +463,7 @@ function drawGrid(){
   });
   // tyre stacks foreground
   for(const side of [-1,1])for(let i=0;i<3;i++)
-    tube3([side*5.9,0.28+i*0.5,-1],0,[0,-0.22,0],[0,0.22,0],0.58,i===1?'#e8321e':'#23282e',12);
+    tube3([side*6.4,0.24+i*0.42,-0.5],0,[0,-0.19,0],[0,0.19,0],0.48,i===1?'#e8321e':'#23282e',12);
   // idle exhaust smoke behind front row
   // floodlight poles flanking the grid
   for(const side of [-1,1]){
@@ -526,14 +564,14 @@ function drawPaddock(){
   ctx.strokeStyle='#14171b';ctx.lineWidth=7;ctx.lineCap='round';
   ctx.beginPath();ctx.moveTo(452,588);ctx.quadraticCurveTo(560,566,668,586);ctx.stroke();
   // 3D kart on lift, EMPTY seat
-  setCam({x:0,y:2.5,z:-8.4,pitch:0.12,f:1240,cx:672,cy:514});
+  setCam({x:0,y:2.5,z:-8.4,pitch:0.12,f:1240,cx:700,cy:514});
   box3([0,0,0],0,0,0.55,0,5.9,0.28,2.5,'#e8b921');
   box3([0,0,0],0,0,0.72,0,5.9,0.08,2.5,'#303842');
   for(const lx of [-2.5,2.5]) for(const lz of [-0.9,0.9])
     box3([lx,0,lz],0,0,0.2,0,0.42,0.72,0.42,'#8a5a2b');
   tube3([-2.5,0.12,0],0,[0,0,-0.9],[0,0,0.9],0.07,'#6e7a84',6);
   tube3([ 2.5,0.12,0],0,[0,0,-0.9],[0,0,0.9],0.07,'#6e7a84',6);
-  kart3D([0,0.78,0],1.18,'EMBER',{label:false,driver:false});
+  kart3D([0,0.78,0],1.30,'EMBER',{label:false,driver:false});
   // jack stands + removed rear wheel leaning on lift (refit in progress)
   cone3([-3.4,0,1.1],0,[0,0,0],0.42,0.85,'#e8321e',10);
   cone3([ 3.5,0,1.1],0,[0,0,0],0.42,0.85,'#f97316',10);
@@ -657,20 +695,24 @@ function drawResultMap(){
   box3([-3.1,0,0],0,0,0.85,0,2.9,1.7,2.4,'#dbe7f5');   // PIP 2
   box3([0,0,0.4],0,0,1.25,0,3.1,2.5,2.6,'#ffd23f');   // EMBER 1
   box3([3.1,0,0],0,0,0.65,0,2.9,1.3,2.4,'#e8a56b');   // MAIZ 3
-  LABELS.push({pos:[-3.72,1.05,-1.25],text:'2',size:0.95,color:'#17301f',outline:'rgba(255,255,255,0)'});
+  LABELS.push({pos:[-4.05,1.05,-1.25],text:'2',size:0.95,color:'#17301f',outline:'rgba(255,255,255,0)'});
   LABELS.push({pos:[-1.05,1.55,-0.95],text:'1',size:1.15,color:'#17301f',outline:'rgba(255,255,255,0)'});
   LABELS.push({pos:[2.15,0.85,-1.25],text:'3',size:0.9,color:'#17301f',outline:'rgba(255,255,255,0)'});
   LABELS.push({pos:[-3.1,0.38,-1.25],text:'PIP',size:0.5,color:'#7b3fa0',outline:'rgba(255,255,255,0)'});
   LABELS.push({pos:[0,0.55,-0.95],text:'EMBER',size:0.55,color:'#a31a0d',outline:'rgba(255,255,255,0)'});
   LABELS.push({pos:[3.1,0.3,-1.25],text:'MAIZ',size:0.5,color:'#7a4d00',outline:'rgba(255,255,255,0)'});
   render3D();
-  // clean chibi racers (v14 faces wok approved) on the 3D steps — NOT the
-  // faceted racer3D spheres: those read as wireframe mannequins with the
-  // same hair and pose on all three. Distinct hair/skin/suit/pose per racer,
-  // feet planted on each step top, trophy already in EMBER's raised glove.
-  podiumPerson(140,442,1.32,PODIUM[0],2);  // PIP silver, one arm waving
-  podiumPerson(320,388,1.45,PODIUM[1],1);  // EMBER gold, trophy up
-  podiumPerson(500,458,1.32,PODIUM[2],3);  // MAIZ bronze, fist up + hand on hip
+  podiumPerson(140,442,1.32,PODIUM[0],2);
+  podiumPerson(320,388,1.45,PODIUM[1],1);
+  podiumPerson(500,458,1.32,PODIUM[2],3);
+  // trophy in EMBER hand
+  ell(438,196,30,24,'#ffd23f','#8a5a12',4);
+  poly([[422,214],[454,214],[446,240],[430,240]],'#e8b921','#8a5a12',3);
+  txt('1',438,205,24,'#7a4d00','center',900);
+  ctx.strokeStyle='#e8b921';ctx.lineWidth=6;
+  ctx.beginPath();ctx.arc(406,196,15,Math.PI*0.5,Math.PI*1.5);ctx.stroke();
+  ctx.beginPath();ctx.arc(470,196,15,Math.PI*1.5,Math.PI*0.5);ctx.stroke();
+  ell(438,182,34,8,'#ffe9a8','#8a5a12',3);
   ctx.restore();
 }
 function drawPlay(){
@@ -680,7 +722,7 @@ function drawPlay(){
   harvestGate(cx(17),17);
   kart3D([cx(7.5)-1.8,0,7.5],0.1,'PIP',{});
   kart3D([0,0,0],0.05,'EMBER',{boost:(S.player.speed||0)>150});
-  heatRibbon([0,0.4,-1.6],[cx(17),0.4,16.4],S.t);
+  heatRibbon([0,0.35,2.2],[cx(17),0.4,16.4],S.t);
   render3D();
   topStrip();
   bottomHUD({pos:'3RD',posW:104,posSub:'/12',lap:'LAP 3/3',lapSub:'0.8 KM TO GO',

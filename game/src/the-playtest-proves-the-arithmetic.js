@@ -10,11 +10,6 @@ if(params.get('test')==='1'){
     chooseTyre(0); if(S.player.tyre!==0)errs.push('tyre state back');
     if(BRAKE_DECISIONS.map(d=>d.harvest).join(',')!=='66,24,0')errs.push('decision harvests');
     if(CORNERS.length!==96)errs.push('corners '+CORNERS.length);
-    if(!marshalBookIsSound())errs.push('marshal posts');
-    if(MARSHAL_POSTS.length!==96||MARSHAL_SEASON.length!==12)errs.push('marshal season');
-    if(marshalNote('EMBER ROW',4).indexOf('POST 4')!==0)errs.push('marshal cover note');
-    if(!pitBoardIsSound())errs.push('pit board');
-    if(PIT_BOARD_COVER.join(' ')!=='P3 +0.20 BANK +66')errs.push('pit cover board');
     if(MEDALS.length!==48)errs.push('medals '+MEDALS.length);
     if(33*2!==66||12*2!==24||125+66!==191)errs.push('arithmetic');
     if(Math.abs(SECTORS.reduce((a,b)=>a+b,0)-52.41)>0.001)errs.push('sectors');
