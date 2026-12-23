@@ -44,9 +44,26 @@ function bottomHUD(c){
     // pre-race strip: what happens next, not race telemetry
     rr(852,HUD_Y+10,412,72,12); ctx.fillStyle='#17301f'; ctx.fill();
     ctx.strokeStyle='#ffd23f'; ctx.lineWidth=3; ctx.stroke();
-    txt(c.panel[0],1058,HUD_Y+36,fitSize(c.panel[0],392,23),'#ffd23f','center',900);
-    txt(c.panel[1],1058,HUD_Y+60,fitSize(c.panel[1],392,16),'#fff6d6','center',900);
-    txt(c.panel[2],1058,HUD_Y+78,fitSize(c.panel[2],392,14),'#9fe870','center',900);
+    if(c.startLights===undefined){
+      txt(c.panel[0],1058,HUD_Y+32,fitSize(c.panel[0],392,22),'#ffd23f','center',900);
+      txt(c.panel[1],1058,HUD_Y+56,fitSize(c.panel[1],392,16),'#fff6d6','center',900);
+      txt(c.panel[2],1058,HUD_Y+76,fitSize(c.panel[2],392,14),'#9fe870','center',900);
+      footer(); return;
+    }
+    txt(c.panel[0],962,HUD_Y+36,fitSize(c.panel[0],190,21),'#ffd23f','center',900);
+    // start-light indicator mirrors the gantry: 3 red lit, 2 dark
+    for(let i=0;i<5;i++){
+      const on=i<(c.startLights||0);
+      if(on) ell(1096+i*34,HUD_Y+28,15,15,'rgba(232,50,30,.35)');
+      ell(1096+i*34,HUD_Y+28,11,11,on?'#ff2d1e':'#2c3138','#fff6d6',2.5);
+    }
+    // RPM bar with redline, launch revs held
+    txt('RPM',872,HUD_Y+54,13,'#fff6d6','left',900);
+    rr(912,HUD_Y+44,300,12,6); ctx.fillStyle='rgba(255,246,214,.22)'; ctx.fill();
+    rr(912,HUD_Y+44,300*Math.min(1,c.rpm||0),12,6);
+    ctx.fillStyle=(c.rpm||0)>0.8?'#e8321e':'#ffd23f'; ctx.fill();
+    txt('8,200',1224,HUD_Y+54,14,'#ffd23f','right',900);
+    txt(c.panel[1],1058,HUD_Y+74,fitSize(c.panel[1],392,15),'#fff6d6','center',900);
     footer(); return;
   }
   // gaps with delta bars (bar length = seconds, capped at 0.3 s)
@@ -67,9 +84,11 @@ function bottomHUD(c){
   ctx.fillStyle=(c.charge||0)>=1?'#58b531':'#ff8a1e'; ctx.fill();
   // shift lights above the chip, lit by rpm
   const rpm=c.rpm||0;
+  // brake indicator (red, lit: braking 33 m early) + RPM shift lights
+  ell(1052,HUD_Y+20,7,7,'#e8321e','#17301f',2);
   for(let i=0;i<5;i++){
     const lit=rpm>=(i+1)/5.6;
-    ell(1078+i*14,HUD_Y+20,5.5,5.5,lit?(i<3?'#58b531':(i<4?'#ffd23f':'#e8321e')):'rgba(23,48,31,.20)',
+    ell(1072+i*15,HUD_Y+20,6,6,lit?(i<3?'#58b531':(i<4?'#ffd23f':'#e8321e')):'rgba(23,48,31,.20)',
         '#17301f',2);
   }
   // speed

@@ -19,19 +19,21 @@ function podiumPerson(x,feetY,s,p,pose){
     ctx.beginPath();ctx.roundRect(side<0?-26:4,-13,24,11,5);
     ctx.fillStyle='#fff6d6';ctx.fill();ctx.strokeStyle='#17301f';ctx.lineWidth=2.5;ctx.stroke();
     ctx.fillStyle=p.suit;ctx.fillRect(side<0?-26:4,-13,24,4);
+    ctx.fillStyle='#23282e';ctx.fillRect(side<0?-26:4,-5,24,3); // boot sole
   }
   // arms behind torso: thick sleeves, bent elbows, glove hands
-  const hands = pose===2 ? [[-44,-128],[40,-62]] : [[-44,-126],[44,-128]];
+  const hands = pose===2 ? [[-44,-128],[40,-62]] : (pose===3 ? [[-46,-124],[36,-58]] : [[-44,-126],[44,-128]]);
   for(let i=0;i<2;i++){
     const side=i===0?-1:1, hx=hands[i][0], hy=hands[i][1];
-    const ex=side*40, ey=pose===2&&i===1?-78:-96; // elbow
+    const ex=side*(pose===3&&i===1?48:40), ey=(pose!==1&&i===1)?-80:-96; // elbow
     ctx.strokeStyle=OUT;ctx.lineWidth=21;
     ctx.beginPath();ctx.moveTo(side*24,-92);ctx.quadraticCurveTo(ex,ey,hx,hy);ctx.stroke();
     ctx.strokeStyle=p.suit;ctx.lineWidth=16;
     ctx.beginPath();ctx.moveTo(side*24,-92);ctx.quadraticCurveTo(ex,ey,hx,hy);ctx.stroke();
     // cuff + glove
-    ell(hx,hy,10,10,'#fff6d6','#17301f',2.5);
-    ell(hx,hy-2,6,5,p.skin);
+    ell(hx,hy,10,10,'#23282e','#10130f',2.5);
+    ell(hx-side*7,hy+3,4.5,4,'#23282e','#10130f',2); // glove thumb
+    ell(hx-3,hy-4,3.5,2.5,'rgba(255,246,214,.5)'); // glove shine
   }
   // torso: rounded racing suit, wider than head is tall
   ctx.beginPath();
@@ -42,6 +44,11 @@ function podiumPerson(x,feetY,s,p,pose){
   ctx.quadraticCurveTo(0,-110,-30,-100);
   ctx.closePath();
   ctx.fillStyle=p.suit;ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=3;ctx.stroke();
+  ctx.save();ctx.clip();
+  ctx.fillStyle='rgba(0,0,0,.20)';ctx.fillRect(14,-112,20,72);      // shaded side
+  ctx.fillStyle='rgba(255,255,255,.20)';ctx.fillRect(-30,-112,9,72); // lit edge
+  ctx.fillStyle='rgba(0,0,0,.14)';ctx.fillRect(-32,-58,64,16);       // waist shadow
+  ctx.restore();
   // chest panel + zipper + belt
   poly([[-13,-104],[13,-104],[10,-50],[-10,-50]],'rgba(255,246,214,.92)');
   ctx.strokeStyle='rgba(23,48,31,.55)';ctx.lineWidth=2.5;
@@ -65,7 +72,7 @@ function podiumPerson(x,feetY,s,p,pose){
     ctx.fillStyle=p.hair;ctx.fill();ctx.strokeStyle=OUT;ctx.lineWidth=2.5;ctx.stroke();
     ell(0,HY+2,23,25,p.skin,OUT,2.5);
     // fringe: smooth cap across the forehead
-    ctx.beginPath();ctx.ellipse(0,HY-14,23,15,0,Math.PI,Math.PI*2);ctx.closePath();
+    ctx.beginPath();ctx.ellipse(0,HY-19,23,12,0,Math.PI,Math.PI*2);ctx.closePath();
     ctx.fillStyle=p.hair;ctx.fill();
     ctx.strokeStyle='rgba(255,246,214,.35)';ctx.lineWidth=3;
     ctx.beginPath();ctx.arc(-14,HY-18,10,Math.PI*1.1,Math.PI*1.6);ctx.stroke(); // hair shine
@@ -91,6 +98,9 @@ function podiumPerson(x,feetY,s,p,pose){
       ctx.strokeStyle=OUT;ctx.lineWidth=2;ctx.stroke();
     }
   }
+  ell(0,HY+24,13,5,'rgba(120,60,20,.18)'); // chin shadow on collar
+  if(p.face!=='bob-wink'){ctx.strokeStyle='rgba(255,246,214,.4)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.arc(-12,HY-20,11,Math.PI*1.05,Math.PI*1.55);ctx.stroke();} // hair shine
   // clean face: dot eyes + highlight, soft brows, tiny nose, closed smile
   const eyeY=HY+3;
   ell(-9,eyeY,3.2,4.4,'#23282e');ell(9,eyeY,3.2,4.4,'#23282e');

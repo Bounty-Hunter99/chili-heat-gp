@@ -1,6 +1,6 @@
 // the result map fills the other half
 /* ===== SCENE 4: HALF PODIUM / HALF RESULT MAP ===== */
-function drawResultMap(){
+function drawResultMap2D(){
   drawPodiumHalf();
   // RIGHT HALF (640..1280): parchment result map on top, standings below
   const X=640;

@@ -5,7 +5,7 @@
    the decision is a thing in the room, not a floating panel.
    Locked: 12 tracks/96 corners/1536 races, 8 karts, 4 weathers,
    telemetry bars, bias 58/42, item boxes +66, SOFT +6% 92C vs HARD -2% 78C. */
-function drawPaddock(){
+function drawPaddock2D(){
   const t=S.t;
   // night workshop wall
   const wg=ctx.createLinearGradient(0,0,0,HUD_Y);
@@ -72,7 +72,7 @@ function drawPaddock(){
     ell(wx2,290,11,11,['#ffd23f','#3ec6e0','#8fd8e8','#ff8a5c'][i],'#17301f',2);
     txt(wth.name[0],wx2,295,11,'#17301f','center',900);
   });
-  txt('4 WEATHERS',582,314,11,'#17301f','left',900);
+  txt('4 WEATHERS',684,295,10,'#17301f','left',900);
   // chalkboard telemetry right: pit wall data, hand-written class
   rr(780,84,476,244,12);ctx.fillStyle='rgba(20,38,30,.97)';ctx.fill();
   ctx.strokeStyle='#8a5a2b';ctx.lineWidth=6;ctx.stroke();
